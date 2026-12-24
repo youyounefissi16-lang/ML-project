@@ -1,0 +1,16 @@
+check,result,detail
+Row identity,PASS,"row_id unique, 0..N-1 preserved from raw"
+Train/validation overlap (stratified 10x3),PASS,0 shared row_id in all 30 folds
+Train/validation overlap (temporal),PASS,0 shared row_id in all 5 folds
+"Train/validation overlap (step 11, all strategies)",PASS,0 shared row_id in every fold
+Each dev row validated once per repetition,PASS,10-fold x 3 repeats
+Development/test overlap,PASS,no final-test or final-gap row_id appears in any fold file
+Temporal ordering + gap,PASS,train < gap < validation in 5 folds; gap = 48 rows
+Final test is later than development,PASS,dev | gap | test strictly chronological
+Spatial group isolation,PASS,train_group_ids and validation_group_ids disjoint in every fold (sensor and zone)
+Stratification,PASS,max |class proportion - dev proportion| = 0.0009 over all stratified folds
+Scaler/imputer/encoder,BY DESIGN,fitted inside sklearn Pipeline on each fold's training rows only (05_step11_experiments.py); no resampling used
+Feature selection/PCA,BY DESIGN,fitted inside sklearn Pipeline on each fold's training rows only (05_step11_experiments.py); no resampling used
+Outlier thresholds,BY DESIGN,fitted inside sklearn Pipeline on each fold's training rows only (05_step11_experiments.py); no resampling used
+Resampling,BY DESIGN,fitted inside sklearn Pipeline on each fold's training rows only (05_step11_experiments.py); no resampling used
+Test independence,BY DESIGN,test_index.csv is not read by any Step 11 script; used only in Part 2 / final evaluation

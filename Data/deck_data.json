@@ -1,0 +1,143 @@
+{
+  "classes": [
+    {
+      "name": "Optimal",
+      "count": 6383,
+      "pct": 42.553
+    },
+    {
+      "name": "Dry_Stress",
+      "count": 3557,
+      "pct": 23.713
+    },
+    {
+      "name": "Adverse",
+      "count": 3361,
+      "pct": 22.407
+    },
+    {
+      "name": "High_Humidity",
+      "count": 1094,
+      "pct": 7.293
+    },
+    {
+      "name": "Heat_Stress",
+      "count": 605,
+      "pct": 4.033
+    }
+  ],
+  "strategies": [
+    "Stratified",
+    "Temporal",
+    "Group: sensor",
+    "Group: zone"
+  ],
+  "series": [
+    {
+      "name": "Logistic Regression, C1 (no scaling)",
+      "values": [
+        0.441,
+        0.45,
+        0.476,
+        0.462
+      ]
+    },
+    {
+      "name": "Logistic Regression, C3 (StandardScaler)",
+      "values": [
+        0.814,
+        0.797,
+        0.813,
+        0.817
+      ]
+    },
+    {
+      "name": "Random Forest, C1 (basic)",
+      "values": [
+        0.996,
+        0.991,
+        0.995,
+        0.996
+      ]
+    }
+  ],
+  "delta_scaling": {
+    "lr": 0.34776,
+    "rf": 0.00040999999999991044
+  },
+  "delta_impute": {
+    "lr": 0.0,
+    "rf": 0.0
+  },
+  "delta_outlier": {
+    "lr": 0.0019399999999999973,
+    "rf": -0.0007200000000000539
+  },
+  "delta_features": {
+    "lr": -0.003159999999999996,
+    "rf": -0.0019400000000000528
+  },
+  "rf_adverse_optimal_errors": 51,
+  "rf_heat_to_adverse": 15,
+  "rf_heat_total": 438,
+  "rf_val_rows": 10585,
+  "lr_adverse_to_optimal": 1399,
+  "lr_adverse_total": 2384,
+  "rf_first_fold": 0.98,
+  "rf_last_fold": 0.997,
+  "rf_first_fold_train": 2069,
+  "rf_last_fold_train": 10537,
+  "split": {
+    "rule": "chronological: development | gap | final test (last 15% of rows)",
+    "dataset_version": "v1.0",
+    "gap_rows": 48,
+    "gap_hours": 24.0,
+    "sampling_interval_verified_min": 30,
+    "development": {
+      "rows": 12702,
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-09-21 14:30:00"
+    },
+    "gap": {
+      "rows": 48,
+      "start": "2024-09-21 15:00:00",
+      "end": "2024-09-22 14:30:00"
+    },
+    "test": {
+      "rows": 2250,
+      "start": "2024-09-22 15:00:00",
+      "end": "2024-11-08 11:30:00"
+    },
+    "class_counts": {
+      "development": {
+        "Optimal": 5438,
+        "Dry_Stress": 2987,
+        "Adverse": 2842,
+        "High_Humidity": 923,
+        "Heat_Stress": 512
+      },
+      "test": {
+        "Optimal": 921,
+        "Dry_Stress": 559,
+        "Adverse": 510,
+        "High_Humidity": 169,
+        "Heat_Stress": 91
+      }
+    },
+    "note": "A future-time test (this file) and a new-location test assess different deployment scenarios. No reliable new-location test exists for this dataset (see spatial_group_decision.md), so the single fixed test is a future-time test."
+  },
+  "images": {
+    "seasonality_mesure.png": {
+      "path": "C:\\Users\\youyou\\Desktop\\GroupXX_Data_Analysis\\Group07_Data_Analysis\\Results\\Figures\\seasonality_mesure.png",
+      "ratio": 1.7142857142857142
+    },
+    "spatial_scatter.png": {
+      "path": "C:\\Users\\youyou\\Desktop\\GroupXX_Data_Analysis\\Group07_Data_Analysis\\Results\\Figures\\spatial_scatter.png",
+      "ratio": 2.4
+    },
+    "confusion_matrix.png": {
+      "path": "C:\\Users\\youyou\\Desktop\\GroupXX_Data_Analysis\\Group07_Data_Analysis\\Results\\Figures\\confusion_matrix.png",
+      "ratio": 1.1666666666666667
+    }
+  }
+}

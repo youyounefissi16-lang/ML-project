@@ -1,0 +1,10 @@
+{
+  "strategy": "GroupKFold",
+  "n_splits": 5,
+  "group_definitions": [
+    "sensor_node_id",
+    "field_zone"
+  ],
+  "dataset_version": "v1.0",
+  "validity": "TECHNICAL group isolation only - sensors/zones are not stable independent physical locations (see spatial_group_decision.md)"
+}

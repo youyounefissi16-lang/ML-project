@@ -1,0 +1,10 @@
+{
+  "strategy": "RepeatedStratifiedKFold",
+  "n_splits": 10,
+  "n_repeats": 3,
+  "random_state": 42,
+  "target_column": "environmental_condition",
+  "dataset_version": "v1.0",
+  "fold_evaluations": 30,
+  "note": "Exchangeable-observation reference; NOT a future-prediction evaluation."
+}

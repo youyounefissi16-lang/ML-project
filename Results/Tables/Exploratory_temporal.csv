@@ -1,0 +1,41 @@
+section,item,value,interpretation
+time_axis,n_timestamps,15000,
+time_axis,min_timestamp,2024-01-01 00:00:00,
+time_axis,max_timestamp,2024-11-08 11:30:00,
+time_axis,chronological_order,True,
+time_axis,duplicated_timestamps,0,
+time_axis,observed_intervals_min,30 min x 14999,
+time_axis,expected_observations_if_regular,15000,
+time_axis,missing_intervals,0,No missing 30-minute slots
+time_axis,regular_30min_sampling,True,The 48-row gap equals 24 h
+time_axis,observations_per_week_min_max,216 / 336,Last (partial) week is shorter; no sparse period
+spatial,sensors / zones,30 / 5,Every sensor appears in every zone; coordinates are not stable per sensor -> no reliable spatial groups
+tests,air_temperature_c | ADF,"stat=-23.277, p=0, lags=42",Rejects a unit root (series behaves as stationary around a constant mean)
+tests,air_temperature_c | KPSS,"stat=0.016, p=0.1, lags=67",Does not reject level-stationarity
+tests,air_temperature_c | Ljung-Box lag 10,"stat=58962.42, p=0",Autocorrelation present
+tests,air_temperature_c | Ljung-Box lag 48,"stat=258048.13, p=0",Autocorrelation present
+tests,"air_temperature_c | significant ACF lags (|r|>1.96/sqrt(N), up to 96)",92 lags,"first: [1, 2, 3, 4, 5, 6, 7, 8]"
+tests,relative_humidity_pct | ADF,"stat=-23.442, p=0, lags=42",Rejects a unit root (series behaves as stationary around a constant mean)
+tests,relative_humidity_pct | KPSS,"stat=0.042, p=0.1, lags=66",Does not reject level-stationarity
+tests,relative_humidity_pct | Ljung-Box lag 10,"stat=39146.30, p=0",Autocorrelation present
+tests,relative_humidity_pct | Ljung-Box lag 48,"stat=171555.60, p=0",Autocorrelation present
+tests,"relative_humidity_pct | significant ACF lags (|r|>1.96/sqrt(N), up to 96)",92 lags,"first: [1, 2, 3, 4, 5, 6, 7, 8]"
+tests,soil_moisture_pct | ADF,"stat=-123.123, p=0, lags=0",Rejects a unit root (series behaves as stationary around a constant mean)
+tests,soil_moisture_pct | KPSS,"stat=0.095, p=0.1, lags=9",Does not reject level-stationarity
+tests,soil_moisture_pct | Ljung-Box lag 10,"stat=7.96, p=0.6324",No evidence of autocorrelation (close to white noise)
+tests,soil_moisture_pct | Ljung-Box lag 48,"stat=49.92, p=0.3969",No evidence of autocorrelation (close to white noise)
+tests,"soil_moisture_pct | significant ACF lags (|r|>1.96/sqrt(N), up to 96)",5 lags,"first: [32, 41, 43, 69, 91]"
+tests,solar_radiation_w_m2 | ADF,"stat=-33.082, p=0, lags=42",Rejects a unit root (series behaves as stationary around a constant mean)
+tests,solar_radiation_w_m2 | KPSS,"stat=0.003, p=0.1, lags=64",Does not reject level-stationarity
+tests,solar_radiation_w_m2 | Ljung-Box lag 10,"stat=59445.91, p=0",Autocorrelation present
+tests,solar_radiation_w_m2 | Ljung-Box lag 48,"stat=230329.78, p=0",Autocorrelation present
+tests,"solar_radiation_w_m2 | significant ACF lags (|r|>1.96/sqrt(N), up to 96)",96 lags,"first: [1, 2, 3, 4, 5, 6, 7, 8]"
+tests,note,-,Tests describe the past sample only; they do not prove future behaviour will match. The series is a global stream mixing 30 sensors (one sensor per timestamp).
+seasonality,air_temperature_c hourly range (max-min of hourly means),12.251,overall std = 4.647
+seasonality,relative_humidity_pct hourly range (max-min of hourly means),29.573,overall std = 12.595
+seasonality,soil_moisture_pct hourly range (max-min of hourly means),2.619,overall std = 14.990
+seasonality,solar_radiation_w_m2 hourly range (max-min of hourly means),719.796,overall std = 288.118
+target_drift,chi2 target x month,"chi2=36.5, dof=40, p=0.6276, Cramer V=0.025",No significant change in class mix
+target_drift,chi2 target x hour,"chi2=5953.1, dof=92, p=0, Cramer V=0.315",Class mix changes with this variable
+target_drift,chi2 first half vs second half,"chi2=2.70, p=0.6091",No significant drift between first and second half
+lead_lag,pairs with |r|>0.1 at any lag,7,"Computed on the global stream (consecutive rows come from different sensors), so a lag of k steps is k x 30 min of the whole network, not of a single sensor."

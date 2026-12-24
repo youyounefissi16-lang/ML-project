@@ -1,0 +1,7 @@
+experiment,configuration,imputer,scaler,outlier_treatment,temporal_features
+E1,C1_basic,median,none,none,none
+E2,C2_mean_imputation,mean,none,none,none
+E3a,C3_standard_scaler,median,standard,none,none
+E3b,C3_robust_scaler,median,robust,none,none
+E4,C4_winsorize_1_99,median,none,winsorize 1-99% (train quantiles),none
+E5,C5_temporal_features,median,none,none,hour_sin/cos + per-sensor lags/rolling

@@ -1,0 +1,5 @@
+validation_strategy,model_name,experiment,preprocessing_config,n_folds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,balanced_accuracy_mean,balanced_accuracy_std,training_time_mean_s,inference_time_mean_s
+stratified_kfold,RandomForest,E1,C1_basic,5,0.9974,0.00106,0.99622,0.00241,0.99739,0.00107,0.99454,0.00409,2.12993,0.03742
+time_series_split,RandomForest,E3a,C3_standard_scaler,5,0.9932,0.00563,0.99179,0.00635,0.9932,0.00564,0.98902,0.00913,1.26296,0.03254
+group_kfold_sensor,RandomForest,E4,C4_winsorize_1_99,5,0.99685,0.00107,0.99582,0.00158,0.99685,0.00108,0.99393,0.00263,1.96775,0.03752
+group_kfold_zone,RandomForest,E3b,C3_robust_scaler,5,0.9974,0.00141,0.99632,0.00249,0.9974,0.00142,0.99485,0.00343,1.95825,0.03728

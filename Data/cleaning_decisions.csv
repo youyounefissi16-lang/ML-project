@@ -1,0 +1,18 @@
+scope,item,action,reason,evidence,rule_type
+row,row_id,create,Permanent identifier for traceability,"row_id = original row position 0..N-1, unique",fixed
+column,timestamp,parse as datetime,Required for chronological splits,0 unparseable; sorted=True,fixed
+row,exact duplicate rows,remove if present,Duplicates would leak between folds,0 found - nothing removed,fixed
+row,duplicated timestamps,report only,Each timestamp must identify one observation,0 found,fixed
+row,impossible values,remove row if present,Values outside physical bounds are sensor errors,0 found across all bounded columns - nothing removed,fixed
+column,missing values,no imputation in the shared file,Imputation is a learned operation and is done inside each CV fold,0 missing cells in the raw file,learned (deferred to folds)
+column,outliers / boundary-saturated values,retain,Extreme values may be genuine; clipping thresholds must be learned on training rows only,several variables sit exactly at min/max (see pct_at_min/pct_at_max in Exploratory_Data.csv) - consistent with sensor-range clipping at generation,"learned (deferred to folds, config C4)"
+column,scaling / encoding,not applied in the shared file,"Fitted on training rows only, inside the pipeline",-,learned (deferred to folds)
+column,irrigation_status,drop from predictors,Target leakage: directly reveals the Dry_Stress class,"'On' appears 3557 times, all in Dry_Stress (0 outside); Dry_Stress rows total 3557",fixed
+column,irrigation_amount_l,drop from predictors,Target leakage: directly reveals the Dry_Stress class,"non-zero in 3557 rows, all Dry_Stress (0 outside)",fixed
+column,water_flow_rate_l_min,drop from predictors,Target leakage: directly reveals the Dry_Stress class,"non-zero in 3557 rows, all Dry_Stress (0 outside)",fixed
+column,sensor_node_id,move to data_metadata.csv,"Spatial identifier used only for grouping / audit, never as a raw predictor",sensor/zone/coordinates are not a stable physical location (see Phase 2),fixed
+column,field_zone,move to data_metadata.csv,"Spatial identifier used only for grouping / audit, never as a raw predictor",sensor/zone/coordinates are not a stable physical location (see Phase 2),fixed
+column,latitude,move to data_metadata.csv,"Spatial identifier used only for grouping / audit, never as a raw predictor",sensor/zone/coordinates are not a stable physical location (see Phase 2),fixed
+column,longitude,move to data_metadata.csv,"Spatial identifier used only for grouping / audit, never as a raw predictor",sensor/zone/coordinates are not a stable physical location (see Phase 2),fixed
+column,environmental_condition,keep as target,5 classes retained unchanged,Optimal=6383; Dry_Stress=3557; Adverse=3361; High_Humidity=1094; Heat_Stress=605,fixed
+note,target definition,document limitation,"The class appears to be a rule-based function of soil_moisture_pct, air_temperature_c and relative_humidity_pct; these columns are legitimate predictors (available at prediction time) but expect very high scores, especially for tree models","a depth-4 decision tree on the retained numeric columns reaches 94.6% training accuracy; main drivers: soil_moisture_pct, relative_humidity_pct, air_temperature_c",fixed

@@ -1,0 +1,9 @@
+{
+  "strategy": "TimeSeriesSplit",
+  "n_splits": 5,
+  "gap": 48,
+  "timestamp_column": "timestamp",
+  "ordering_rule": "development rows sorted by timestamp (then row_id); expanding training window; validation always later than train + gap",
+  "dataset_version": "v1.0",
+  "stratification": "not forced (would break chronological order)"
+}
